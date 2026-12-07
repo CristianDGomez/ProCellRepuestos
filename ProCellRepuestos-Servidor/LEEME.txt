@@ -1,0 +1,45 @@
+PROCELLREPUESTOS - SERVIDOR (Acer)
+==================================
+
+1. INSTALAR
+   - Instalá Node.js LTS (ya lo hiciste).
+   - Copiá esta carpeta a C:\ProCellRepuestos
+
+2. INICIAR
+   - Doble clic en iniciar.bat
+   - Se abre una ventana negra: es el servidor. Dejala abierta mientras uses el sistema.
+   - La primera vez, Windows puede pedir permiso de firewall: permitilo en redes privadas.
+
+3. ABRIR EL SISTEMA
+   - En la Acer:            http://localhost:3000
+   - Desde el WiFi del local: http://IP-DE-LA-ACER:3000  (IP en Configuración > WiFi, o escribí ipconfig en cmd)
+   - Desde el iPhone o afuera: http://IP-TAILSCALE:3000  (la IP 100.x.x.x que muestra la app de Tailscale)
+
+4. USUARIOS INICIALES (cambialos apenas empieces)
+   - admin      PIN 1234   (Administrador)
+   - vendedor   PIN 1111   (Vendedor)
+   - deposito   PIN 2222   (Depósito)
+   - socio      PIN 3333   (Socio: solo ve stock y precio de venta)
+   Para cambiar un PIN: creá un usuario nuevo con el PIN que quieras, entrá con ese usuario y quitá el viejo.
+
+5. FIREWALL (una sola vez)
+   Abrí PowerShell como administrador y pegá esta línea:
+
+   New-NetFirewallRule -DisplayName "ProCellRepuestos 3000" -Direction Inbound -Protocol TCP -LocalPort 3000 -RemoteAddress 100.64.0.0/10,192.168.0.0/16,10.0.0.0/8 -Action Allow
+
+   Esto permite el acceso solo desde Tailscale y desde la red WiFi del local.
+
+6. ARRANQUE AUTOMÁTICO
+   - Win + R, escribí shell:startup y Enter.
+   - Dentro de esa carpeta, creá un acceso directo a iniciar.bat.
+   - Clic derecho en el acceso > Propiedades > Ejecutar: Minimizada.
+   Así el servidor arranca solo al encender la Acer.
+
+7. DATOS Y COPIAS DE SEGURIDAD
+   - Los datos están en la carpeta data (archivo db.json).
+   - Las copias automáticas están en la carpeta backups (una por día, 90 días).
+   - No borres la carpeta data ni backups.
+
+8. SIN INTERNET
+   - Todo funciona con la red WiFi del local.
+   - Solo los códigos de barras de las etiquetas necesitan internet (la librería se carga desde la web).
